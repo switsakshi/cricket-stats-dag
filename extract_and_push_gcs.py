@@ -2,6 +2,7 @@ import requests
 import csv
 from google.cloud import storage
 
+
 print("Starting script...")
 
 url = 'https://cricbuzz-cricket.p.rapidapi.com/stats/v1/rankings/batsmen'
@@ -33,7 +34,7 @@ if response.status_code == 200:
         print(f"Data fetched successfully and written to '{csv_filename}'")
 
         print("Uploading to GCS...")
-        bucket_name = 'rankig_data'
+        bucket_name = 'bkt-ranking-data9'
         storage_client = storage.Client()
         bucket = storage_client.bucket(bucket_name)
         destination_blob_name = f'{csv_filename}'  # The path to store in GCS
